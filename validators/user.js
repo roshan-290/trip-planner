@@ -1,7 +1,7 @@
 import { body } from "express-validator";
-import User from "../models/user";
-import { ValidationError } from "../erros/validation";
-import { validate } from "./validate";
+import User from "../models/user.js";
+import { ValidationError } from "../erros/validation.js";
+import { validate } from "./validate.js";
 
 export const createUserValidator = [
     body('name')

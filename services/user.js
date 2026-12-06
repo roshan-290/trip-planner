@@ -1,5 +1,5 @@
-import { NotFoundError } from "../erros/notFound";
-import User from "../models/user"
+import { NotFoundError } from "../erros/notFound.js";
+import User from "../models/user.js"
 
 
 export const create = async (data) => {
