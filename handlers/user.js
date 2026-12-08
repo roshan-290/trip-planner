@@ -7,6 +7,7 @@ export const USER_ROUTER = Router();
 USER_ROUTER.post("/", createUserValidator, async (req, res, next)=> {
    
     try{
+        console.log(req.body);
     const user = await create(req.body);
     res.status(201).json(user);
     }
@@ -30,7 +31,7 @@ USER_ROUTER.get("/", async (req, res, next) => {
 
 USER_ROUTER.get("/:id", async (req, res, next) => {
     try {
-        const users = await getById(req/URLSearchParams.id);
+        const users = await getById(req.params.id);
 
         res.status(200).json(users);
     } catch (e) {
@@ -41,7 +42,7 @@ USER_ROUTER.get("/:id", async (req, res, next) => {
 
 USER_ROUTER.patch("/:id", updateUserValidator,async (req, res, next) => {
     try {
-        const users = await updateById(req.params.id, req);
+        const users = await updateById(req.params.id, req.body);
 
         res.status(200).json(users);
     } catch (e) {

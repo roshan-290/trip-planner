@@ -8,5 +8,7 @@ export const validate = (req, res, next) => {
     if(!errors.isEmpty())
         return next(new ValidationError
     ("Validation failed", errors.array() ));
+
+    next();
 }
 

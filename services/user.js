@@ -3,7 +3,7 @@ import User from "../models/user.js"
 
 
 export const create = async (data) => {
-    const result = await User.find(data);
+    const result = await User.create(data);
 
     const { password, ...user} = result.toObject();
 
