@@ -36,14 +36,22 @@ export const createTripValidator = [
 
     body('destinations')
         .notEmpty()
-        withMessage("Destinations can not be empty")
+        .withMessage("Destinations can not be empty")
         .isArray({ min: 1 })
         .withMessage("Must be an array with atleast 1 item"),
     body('budget.total')
         .notEmpty()
         .withMessage("Total budget can not be empty")
         .isNumeric()
-        .withMessage("Total budget must be a number"),
+        .withMessage("Total budget must be a number")
+        .custom((value)=> {
+            if(value < 0){
+                throw new ValidationError("Total budget must be greater than 0.")
+            }
+            
+            return true;
+        }),
+        
     body('budget.spent')
         .optional()
         .isNumeric()
@@ -74,12 +82,14 @@ export const updateTripValidator = [
         .trim()
         .escape(),
     body('starDate')
-        .notEmpty()
+        .optional()
+        .isString()
         .withMessage("Start date can not be empty")
         .isISO8601()
         .withMessage("Start date must be a valid date"),
     body('endDate')
-        .notEmpty()
+        .optional()
+        .isString()
         .withMessage("End date can not be empty")
         .isISO8601()
         .withMessage("End date must be a valid date")
@@ -92,15 +102,24 @@ export const updateTripValidator = [
         }),
 
     body('destinations')
+        .optional()
+        .isString()
         .notEmpty()
-        withMessage("Destinations can not be empty")
+        .withMessage("Destinations can not be empty")
         .isArray({ min: 1 })
         .withMessage("Must be an array with atleast 1 item"),
     body('budget.total')
-        .notEmpty()
-        .withMessage("Total budget can not be empty")
+        .optional()
         .isNumeric()
-        .withMessage("Total budget must be a number"),
+        .withMessage("Total budget must be a number")
+        .custom((value)=> {
+            if(value < 0){
+                throw new ValidationError("Total budget must be greater than 0.")
+            }
+
+            return true;
+        })
+        ,
     body('budget.spent')
         .optional()
         .isNumeric()
@@ -110,5 +129,3 @@ export const updateTripValidator = [
         .isArray()
         .withMessage("Budget expenses must be an array")
     ]
-
-
