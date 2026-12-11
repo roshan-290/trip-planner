@@ -62,8 +62,6 @@ export const createTripValidator = [
         .withMessage("Budget expenses must be an array")
     ]
 
-import { body } from "express-validator";
-
 export const updateTripValidator = [
     body('title')
         .optional()
