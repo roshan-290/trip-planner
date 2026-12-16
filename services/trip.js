@@ -1,3 +1,5 @@
+import { verify } from "jsonwebtoken";
+import transporter from "../config/mail.js";
 import Trip from "../models/trip.js";
 
 export const create = async (data) => {
@@ -63,4 +65,41 @@ export const calculateBudget = async (userId) => {
     });
 
     return {total, spent};
+}
+
+export const inviteCollaborator = async (tripId, userId, collaboratorEmail) => {
+
+    const trip = await getById(tripId, userId);
+
+    if ( trip.collaborators.includes(collaboratorEmail) ){
+        throw new ConflictError("User already a collaborator")
+    }
+
+    const token = generateToken({trip: trip._id, mail: collaboratorEmail})
+
+    const subject = `Invitation to join Trip ${trip.title} - Trip Planner`;
+
+    const body = `Click the link to join: http://localhost:3000/trips/${trip._id}invite?token=${token}`
+
+    await transporter.sendMail({
+        from: process.env.SMTP_USER,
+        to: collaboratorEmail,
+        subject,
+        html: body,
+    });
+
+    return {message: "Mail sent successfully"};
+}
+
+export const acceptInvitation = async (token, userId) => {
+
+    const tripId = await verifyToken(token);
+
+    const trip = await Trip.findById(tripId);
+
+    trip.collaborators.push(userId);
+    await trip.save();
+
+    return { message: "Invitation accepted successfully"}
+
 }

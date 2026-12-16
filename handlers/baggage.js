@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { createBaggageValidator } from "../validators/baggage";
-import { create, getAll } from "../services/baggage";
+import { createBaggageValidator } from "../validators/baggage.js";
+import { create, getAll } from "../services/baggage.js";
 
 BAGGAGE_ROUTER = Router();
 

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { calculateBudget, create, deleteById, getAll, getById, update } from "../services/trip.js";
+import { acceptInvitation, calculateBudget, create, deleteById, getAll, getById, inviteCollaborator, update } from "../services/trip.js";
 import { createTripValidator, updateTripValidator } from "../validators/trip.js";
 
 export const TRIP_ROUTER = Router();
@@ -71,10 +71,36 @@ TRIP_ROUTER.delete("/:tripId", async (req, res, next)=> {
 
 })
 
-TRIP_ROUTER.get("/", async (req, res, next)=> {
+TRIP_ROUTER.get("/budget", async (req, res, next)=> {
    
     try{
     const trip = await calculateBudget(req.user);
+    res.status(200).json(trip);
+    } 
+    catch(e){
+        console.log(e);
+        next(e);
+    }
+
+})
+
+TRIP_ROUTER.post("/:tripId/invite", async (req, res, next)=> {
+   
+    try{
+    const trip = await inviteCollaborator(req.params.tripId, req.user, req.body.collaboratorEmail);
+    res.status(200).json(trip);
+    } 
+    catch(e){
+        console.log(e);
+        next(e);
+    }
+
+})
+
+TRIP_ROUTER.post("/:tripId/invite", async (req, res, next)=> {
+   
+    try{
+    const trip = await acceptInvitation(req.body.token, req.user);
     res.status(200).json(trip);
     } 
     catch(e){

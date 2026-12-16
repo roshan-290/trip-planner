@@ -1,3 +1,5 @@
+import { verifyToken } from "../config/JWT.JS";
+
 const publicRoutes = [ '/auth/login', '/auth/register'];
 
 export const authMiddleware = async (req, res, next) => {
