@@ -3,7 +3,7 @@ import { connect } from 'mongoose';
 import connectDB from './config/database.js';
 import HANDLERS from './handlers/index.js';
 import {authMiddleware} from './middlewares/auth.js';
-import { errorMiddleware } from './middlewares/error.js';
+import errorMiddleware  from './middlewares/error.js';
 import cors from 'cors';
 
 const app = express();
