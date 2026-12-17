@@ -103,3 +103,9 @@ export const acceptInvitation = async (token, userId) => {
     return { message: "Invitation accepted successfully"}
 
 }
+
+export const uploadFile = async (tripId, userId, data) => {
+    const trip = await getById(tripId, userId);
+
+    
+}

@@ -65,6 +65,11 @@ const tripSchema = new mongoose.Schema(
                 type: mongoose.Schema.Types.ObjectId,
                 required: true,
             }
+        ],
+        files: [
+            {
+                type: String,
+            }
         ]
 
     },
