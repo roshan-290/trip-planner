@@ -1,4 +1,4 @@
-import { verify } from "jsonwebtoken";
+import { generateToken, verifyToken } from "../config/jwt.js";
 import transporter from "../config/mail.js";
 import Trip from "../models/trip.js";
 
