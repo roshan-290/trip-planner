@@ -1,4 +1,4 @@
-import { verifyToken } from "../config/JWT.JS";
+import { verifyToken } from "../config/jwt.js";
 
 const publicRoutes = [ '/auth/login', '/auth/register'];
 
