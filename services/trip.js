@@ -1,5 +1,8 @@
+import cloudinary from "../config/cloudinary.js";
 import { generateToken, verifyToken } from "../config/jwt.js";
 import transporter from "../config/mail.js";
+import { NotFoundError } from "../erros/notFound.js";
+import { ValidationError } from "../erros/validation.js";
 import Trip from "../models/trip.js";
 
 export const create = async (data) => {
@@ -107,5 +110,26 @@ export const acceptInvitation = async (token, userId) => {
 export const uploadFile = async (tripId, userId, data) => {
     const trip = await getById(tripId, userId);
 
-    
+    if ( ! data.buffer){
+        throw new ValidationError("A file or photo is required");
+    }
+
+    let result;
+
+    try{
+        const fileData = `data:${data.mimetype}; base64,${data.buffer.toString("base64")}`;
+
+        result = await cloudinary.v2.uploader.upload(fileData, {
+            resource_type: "auto"
+        }
+        )
+    }catch(error){
+        throw new Error("Cloudinary failed to upload");
+    }
+
+    trip.files.push(result.secure_url);
+
+    await trip.save();
+
 }
+
